@@ -1,7 +1,7 @@
 {
   "name": "krp-planning",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "language": "ru",
-  "status": "initial",
-  "description": "Portable skill for formula-driven calendar-resource project plans with cost, FTE, work calendars, dependencies and variable scope."
+  "status": "bugfix",
+  "description": "Bugfix: compatible workday formulas, conditional stream/predecessor columns, and task-level FTE parallelism guard."
 }

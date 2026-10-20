@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.1 — bugfix
+
+- Standard 5/2 calendar now defaults to `WORKDAY` / `NETWORKDAYS`.
+- `WORKDAY.INTL` / `NETWORKDAYS.INTL` reserved for non-standard weekend masks.
+- Added XLSX compatibility gate: `_xlfn.*` calendar formulas are an error.
+- `Поток` and `Предшественник` are conditional columns; omit them in simple sequential plans.
+- If these columns are present, they must participate in formulas/grouping.
+- Added task-level FTE parallelism guard: `StreamFTE > 1` does not automatically compress an indivisible task.
+- Added tests for team FTE and confirmed task parallelism.

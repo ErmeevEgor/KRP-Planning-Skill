@@ -16,10 +16,29 @@ def daily_capacity(fte: float, standard_day_hours: float = 8.0) -> float:
     return standard_day_hours * fte
 
 
-def duration_workdays(hours: float, fte: float, standard_day_hours: float = 8.0) -> int:
+def effective_task_fte(stream_fte: float, parallelism_limit: float = 1.0) -> float:
+    """Return FTE that can actually be applied to one task.
+
+    A team may have stream_fte > 1, but a single task is capped by its
+    confirmed parallelism_limit. Default is 1 FTE (safe for an indivisible task).
+    """
+    if stream_fte <= 0:
+        raise ValueError("FTE must be > 0")
+    if parallelism_limit <= 0:
+        raise ValueError("parallelism_limit must be > 0")
+    return min(stream_fte, parallelism_limit)
+
+
+def duration_workdays(
+    hours: float,
+    fte: float,
+    standard_day_hours: float = 8.0,
+    parallelism_limit: float = 1.0,
+) -> int:
     if hours <= 0:
         return 0
-    return math.ceil(hours / daily_capacity(fte, standard_day_hours))
+    task_fte = effective_task_fte(fte, parallelism_limit)
+    return math.ceil(hours / daily_capacity(task_fte, standard_day_hours))
 
 
 def is_workday(day: date, holidays: Iterable[date] = ()) -> bool:

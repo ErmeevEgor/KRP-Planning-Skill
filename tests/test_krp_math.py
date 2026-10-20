@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "portable-skills" / "krp-planning" / "scripts"))
 
-from krp_math import daily_capacity, duration_workdays, finish_date_inclusive, next_workday, networkdays
+from krp_math import daily_capacity, effective_task_fte, duration_workdays, finish_date_inclusive, next_workday, networkdays
 
 
 class KRPFormulaTests(unittest.TestCase):
@@ -17,6 +17,14 @@ class KRPFormulaTests(unittest.TestCase):
         self.assertEqual(duration_workdays(45, 0.75), 8)
         self.assertEqual(duration_workdays(6, 0.75), 1)
         self.assertEqual(duration_workdays(0, 0.75), 0)
+
+    def test_team_fte_does_not_auto_parallelize_single_task(self):
+        self.assertEqual(effective_task_fte(4.0), 1.0)
+        self.assertEqual(duration_workdays(18, 4.0), 3)
+
+    def test_parallelizable_task_can_use_confirmed_team_capacity(self):
+        self.assertEqual(effective_task_fte(4.0, parallelism_limit=3.0), 3.0)
+        self.assertEqual(duration_workdays(18, 4.0, parallelism_limit=3.0), 1)
 
     def test_finish_inclusive(self):
         # Monday, 1 day -> Monday
