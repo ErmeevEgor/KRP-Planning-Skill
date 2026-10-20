@@ -47,6 +47,7 @@ description: Build or refactor a calendar-resource project plan (КРП) from ta
 
 Перед построением КРП прочитай:
 
+- `references/design-rationale.md`;
 - `references/methodology.md`;
 - `references/formulas.md`;
 - `references/scheduling.md`;

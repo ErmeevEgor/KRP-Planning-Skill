@@ -152,6 +152,7 @@ KRPPlanningSkill/
 │       ├── USER_GUIDE.md
 │       ├── release.json
 │       ├── references/
+│       │   ├── design-rationale.md
 │       │   ├── methodology.md
 │       │   ├── formulas.md
 │       │   ├── scheduling.md
