@@ -3,9 +3,13 @@ name: krp-planning
 description: Build, revise or audit a calendar-resource plan (КРП) for 1C projects from meetings, requirements, estimates or spreadsheets. Select stages, model alternatives, gaps, reserves, rates, FTE and calendars. Preserve manual edits and flag missing estimates.
 ---
 
-# KRP Planning 2.1
+# KRP Planning 2.2
 
 Создавай или актуализируй **КРП — календарно-ресурсный план**, в котором состав задач, трудоёмкость, стоимость и календарный график связаны формулами и пересчитываются при изменении исходных параметров.
+
+## Пошаговая проверка 2.2
+
+Обязательно прочитай references/wizard.md. Для новых Google Таблиц создавай мастер по умолчанию с отдельными флажками применения и просмотра. При предоставленном шаблоне с меню используй копию всей книги. Пользователю поясни, что исходная оценка действует сразу, а правка C применяется через G. Не обещай установленного окна без проверки.
 
 ## Профиль 2.1
 
