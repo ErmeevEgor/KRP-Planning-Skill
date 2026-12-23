@@ -1,18 +1,25 @@
 ---
 name: krp-planning
-description: Build or refactor a calendar-resource project plan (КРП) from task estimates. Normalize task scope/results, calculate cost from rate, calculate working-day duration from FTE, schedule sequential and parallel workstreams with weekends/holidays, add a variable-scope calculator, and verify formula propagation. Never invent missing estimates or dependencies.
+description: Build, revise or audit a calendar-resource plan (КРП) for 1C projects from meetings, requirements, estimates or spreadsheets. Select stages, model alternatives, gaps, reserves, rates, FTE and calendars. Preserve manual edits and flag missing estimates.
 ---
 
-# KRP Planning — перечень задач → стоимость → календарный график
+# KRP Planning 2.0
 
 Создавай или актуализируй **КРП — календарно-ресурсный план**, в котором состав задач, трудоёмкость, стоимость и календарный график связаны формулами и пересчитываются при изменении исходных параметров.
 
-## Canonical scenario
+## Выбор режима
+
+Определи режим по запросу. Для проверки выдай замечания без записи. Для оформления сохрани вводы и формулы. При актуализации сначала сравни версии. При расчёте по готовой смете сохрани её границы. Для нового проекта из встреч или требований сначала выдели цели, границы и варианты, затем выбери работы из templates/stages.csv по references/stages.md. Не требуй готовой оценки для составления черновика.
+
+Применяй references/model.md к расчётам и изменениям. Для нескольких вариантов и раздельной оплаты эти правила уточняют базовые формулы ниже. До выдачи проверь связи реестров, отсутствие двойного учёта, полноту оценок и доступность ресурсов. В ответе отдели подтверждённый результат от открытых решений.
+
+## Исходные данные и результат
 
 ### Вход
 
 Минимально достаточно одного источника:
 
+- описание потребности, протокол или транскрипция без готовых оценок;
 - перечень задач с оценкой часов; или
 - существующий КРП / Excel / Google Sheet; или
 - оценка этапа в таблице, тексте, КП, ЛТ, ЧТЗ, протоколе/транскрипции.
@@ -46,6 +53,9 @@ description: Build or refactor a calendar-resource project plan (КРП) from ta
 ## Обязательные references
 
 Перед построением КРП прочитай:
+
+- `references/stages.md` и `templates/stages.csv`;
+- `references/model.md`;
 
 - `references/design-rationale.md`;
 - `references/methodology.md`;
