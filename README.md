@@ -6,9 +6,13 @@
 
 Методика основана на практической модели КРП, разработанной для этапа «Миграция данных + Опытная эксплуатация», но правила в скилле сделаны универсальными и не привязаны к конкретному проекту.
 
-## Версия 2.0.0
+## Версия 2.1.0
 
-Можно начинать с транскрипций без оценок. [Каталог 19 задач](portable-skills/krp-planning/templates/stages.csv) охватывает аудит, моделирование, проектирование и разработку, опытную эксплуатацию и внедрение. [Выбор этапов](portable-skills/krp-planning/references/stages.md) зависит от результатов, которые уже есть у заказчика. [Расчётная модель](portable-skills/krp-planning/references/model.md) разделяет варианты, резервы, плановые и оплачиваемые часы.
+Используй пять отдельных этапов по применимости и дополнительный этап интеграций. До расчёта проверь доработки, обмены, миграцию, роли и оборудование. Веди ставки и часы по ролям. Всегда учитывай РП с выбором показа. Покажи фиксированный аудит и вилку остальных этапов с причинами. Для неизвестных норм, коэффициентов и сроков укажи открытые вопросы.
+
+[Правила расчёта](portable-skills/krp-planning/references/profile.md) · [Нормативы](portable-skills/krp-planning/templates/norms.csv)
+
+Можно начинать с транскрипций без оценок. [Каталог 43 задач](portable-skills/krp-planning/templates/stages.csv) охватывает аудит, моделирование, проектирование и разработку, опытную эксплуатацию и внедрение. [Выбор этапов](portable-skills/krp-planning/references/stages.md) зависит от результатов, которые уже есть у заказчика. [Расчётная модель](portable-skills/krp-planning/references/model.md) разделяет варианты, резервы, плановые и оплачиваемые часы.
 
 Запуск проверок из корня репозитория — `python -m unittest discover -s tests`. Для проверки самой книги нужен пересчёт в табличном редакторе.
 
@@ -160,6 +164,7 @@ KRPPlanningSkill/
 │       ├── USER_GUIDE.md
 │       ├── release.json
 │       ├── references/
+│       │   ├── profile.md
 │       │   ├── stages.md
 │       │   ├── model.md
 │       │   ├── design-rationale.md
@@ -169,15 +174,18 @@ KRPPlanningSkill/
 │       │   ├── variable-scope.md
 │       │   └── quality-checklist.md
 │       ├── templates/
+│       │   ├── norms.csv
 │       │   ├── stages.csv
 │       │   └── columns.csv
 │       ├── examples/
 │       │   ├── input-example.md
 │       │   └── output-example.md
 │       └── scripts/
+│           ├── krp_profile.py
 │           ├── krp_scope.py
 │           └── krp_math.py
 └── tests/
+    ├── test_profile.py
     ├── test_scope.py
     └── test_krp_math.py
 ```
@@ -213,4 +221,4 @@ KRPPlanningSkill/
 
 ## Текущая версия
 
-`2.0.0`
+`2.1.0`
