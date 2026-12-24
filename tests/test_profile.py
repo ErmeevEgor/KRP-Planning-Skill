@@ -35,6 +35,20 @@ class Profile(unittest.TestCase):
         self.assertEqual(bounds(rows), (360, 400, 475))
         self.assertRaises(ValueError, bounds, [(None, False, None, None)])
 
+    def test_rate_rounding(self):
+        rows = [(171600, True, None, None), (316800, False, None, None),
+                (184800, False, None, None)]
+        self.assertEqual(bounds(rows, 6000), (570000, 673200, 780000))
+        self.assertEqual(bounds([(171600, True, None, None)], 6000),
+                         (174000, 171600, 174000))
+        self.assertEqual(bounds([(171600, True, None, None)], 7000),
+                         (175000, 171600, 175000))
+        self.assertEqual(bounds([(180000, True, None, None)], 6000),
+                         (180000, 180000, 180000))
+        self.assertEqual(bounds([(D("184800"), False, None, None)], 6000),
+                         (144000, 184800, 222000))
+        self.assertRaises(ValueError, bounds, rows, 0)
+
     def test_pm(self):
         self.assertEqual(management(100, 4), 14)
         self.assertEqual(management(100, 4, True), 10)

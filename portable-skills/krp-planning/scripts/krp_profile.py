@@ -1,19 +1,27 @@
 """Reference calculations for the KRP pricing profile. Inputs are Decimal or int."""
-from decimal import Decimal as D
+from decimal import Decimal as D, ROUND_FLOOR, ROUND_CEILING
 
 
-def bounds(rows):
+def bounds(rows, rate=None):
     """Rows: price, is_audit, optional relative downside and upside."""
     low = base = high = D(0)
+    if rate is not None and rate <= 0:
+        raise ValueError("Rate must be positive")
     for price, audit, down, up in rows:
         default = D(0) if audit else D("0.20")
         down = default if down is None else down
         up = default if up is None else up
         if price is None or price < 0 or not 0 <= down <= 1 or up < 0:
             raise ValueError("Incomplete or invalid estimate")
-        low += price * (1 - down)
+        lo = price * (1 - down)
+        hi = price * (1 + up)
+        if rate is not None:
+            fixed = lo == hi
+            lo = (D(lo) / rate).to_integral_value(rounding=ROUND_CEILING if fixed else ROUND_FLOOR) * rate
+            hi = (D(hi) / rate).to_integral_value(rounding=ROUND_CEILING) * rate
+        low += lo
         base += price
-        high += price * (1 + up)
+        high += hi
     return low, base, high
 
 
